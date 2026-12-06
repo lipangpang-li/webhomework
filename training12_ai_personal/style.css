@@ -69,9 +69,8 @@ section { scroll-margin-top: 90px; }
     letter-spacing: 0.5px;
 }
 .nav-panel { display: flex; align-items: center; gap: 22px; font-size: 14px; }
-.nav-panel > a:not(.overview-link) { color: var(--muted); }
+.nav-panel > a { color: var(--muted); }
 .nav-panel > a:hover { color: var(--primary); }
-.overview-link { padding: 7px 12px; border: 1px solid var(--border); border-radius: 9px; }
 .theme-toggle, .menu-toggle {
     border: 1px solid var(--border);
     background: var(--surface);
