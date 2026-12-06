@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人网站实训作品总览</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+            margin: 0;
+        }
+
+        /* ============ 顶部导航 ============ */
+        .top-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .top-nav .container {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 18px;
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+        }
+        .brand-text { font-size: 18px; font-weight: 700; }
+        .brand-sub  { font-size: 12px; color: #6b7280; margin-top: -2px; }
+        .top-nav-links { display: flex; gap: 22px; }
+        .top-nav-links a {
+            color: #4b5563; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: color 0.2s;
+        }
+        .top-nav-links a:hover { color: #6366f1; }
+
+        /* ============ Hero ============ */
+        .hero {
+            background:
+                radial-gradient(1200px 600px at 80% -20%, rgba(99, 102, 241, 0.18), transparent 60%),
+                radial-gradient(900px 500px at 0% 0%, rgba(236, 72, 153, 0.15), transparent 60%),
+                linear-gradient(180deg, #ffffff, #f5f7fb);
+            padding: 80px 24px 60px;
+            text-align: center;
+        }
+        .hero .badge-soft {
+            display: inline-block; padding: 6px 14px; border-radius: 999px;
+            background: rgba(99, 102, 241, 0.10); color: #4f46e5;
+            font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: 44px; font-weight: 800; line-height: 1.2; margin: 0 0 16px;
+            background: linear-gradient(135deg, #4f46e5, #ec4899);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .hero p { font-size: 17px; color: #4b5563; max-width: 720px; margin: 0 auto 28px; }
+        .hero .meta {
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+        }
+        .hero .meta span {
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 999px;
+            padding: 6px 14px; font-size: 13px; color: #4b5563;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        /* ============ 章节标题 ============ */
+        .section { padding: 60px 24px; }
+        .section-head { text-align: center; margin-bottom: 36px; }
+        .section-head .eyebrow {
+            font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+            color: #6366f1; text-transform: uppercase;
+        }
+        .section-head h2 {
+            font-size: 32px; font-weight: 800; margin: 8px 0 10px; color: #111827;
+        }
+        .section-head p { color: #6b7280; font-size: 15px; margin: 0; }
+
+        /* ============ 卡片网格 ============ */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        .card-item {
+            display: grid;
+            grid-template-columns: 112px minmax(0, 1fr);
+            min-height: 236px;
+            background: #fff;
+            border: 1px solid #ececf3;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(31, 41, 55, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 34px rgba(31, 41, 55, 0.11);
+        }
+        .card-cover {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 38px;
+        }
+        .card-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.06));
+            pointer-events: none;
+        }
+        .card-cover > * { position: relative; z-index: 1; }
+        .card-cover .num {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.22);
+            padding: 4px 9px;
+            border-radius: 999px;
+        }
+        .card-cover .tag {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.22);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .card-body {
+            min-width: 0;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-body h3 {
+            font-size: 19px;
+            line-height: 1.4;
+            font-weight: 700;
+            margin: 0 0 10px;
+            color: #111827;
+        }
+        .card-body .desc {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.75;
+            margin: 0;
+            flex: 1;
+        }
+        .card-body .techs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 16px 0 18px;
+        }
+        .card-body .techs span {
+            font-size: 11px;
+            line-height: 1.5;
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+        .card-actions { margin-top: auto; }
+        .card-actions a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-go {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff !important;
+        }
+        .btn-go:hover {
+            box-shadow: 0 7px 18px rgba(99, 102, 241, 0.28);
+            transform: translateY(-1px);
+        }
+
+        /* ============ 时间线索引 ============ */
+        .timeline {
+            max-width: 980px; margin: 0 auto; position: relative;
+        }
+        .timeline::before {
+            content: ''; position: absolute; left: 28px; top: 0; bottom: 0;
+            width: 2px; background: linear-gradient(180deg, #6366f1, #ec4899);
+            opacity: 0.3;
+        }
+        .tl-item {
+            position: relative; padding: 10px 0 10px 70px;
+        }
+        .tl-dot {
+            position: absolute; left: 18px; top: 16px;
+            width: 22px; height: 22px; border-radius: 50%;
+            background: #fff; border: 3px solid #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+        .tl-content h4 {
+            font-size: 16px; font-weight: 700; margin: 0 0 4px; color: #111827;
+        }
+        .tl-content p { margin: 0; color: #6b7280; font-size: 13px; }
+
+        /* ============ 底部 ============ */
+        footer {
+            background: #1f2937; color: #d1d5db; padding: 40px 24px; text-align: center;
+            margin-top: 60px;
+        }
+        footer a { color: #a5b4fc; text-decoration: none; }
+        footer a:hover { color: #c7d2fe; text-decoration: underline; }
+        footer .copyright { font-size: 13px; opacity: 0.7; margin-top: 10px; }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; max-width: 680px; }
+        }
+        @media (max-width: 768px) {
+            .top-nav-links { display: none; }
+            .hero h1 { font-size: 30px; }
+            .hero p { font-size: 15px; }
+            .section { padding: 40px 18px; }
+            .section-head h2 { font-size: 24px; }
+        }
+        @media (max-width: 480px) {
+            .grid { gap: 16px; }
+            .card-item { grid-template-columns: 88px minmax(0, 1fr); min-height: 250px; }
+            .card-cover { font-size: 30px; }
+            .card-cover .num { font-size: 10px; padding: 3px 7px; }
+            .card-body { padding: 20px 16px; }
+            .card-body h3 { font-size: 17px; }
+            .card-body .desc { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<nav class="top-nav">
+    <div class="container">
+        <div class="brand">
+            <div class="brand-logo">W</div>
+            <div>
+                <div class="brand-text">Web 实训作品集</div>
+                <div class="brand-sub">HTML5 · CSS3 · JavaScript · Bootstrap</div>
+            </div>
+        </div>
+        <div class="top-nav-links">
+            <a href="#projects">作品</a>
+            <a href="guide.html">使用说明</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ Hero ============ -->
+<header class="hero">
+    <span class="badge-soft">PERSONAL · PORTFOLIO · 2026</span>
+    <h1>网页设计 · 12 个实训项目总览</h1>
+    <p>从 HTML 表单到响应式布局，从个人网站到 AI 辅助生成 — 完整记录《网页设计》课程中 12 个章节的实践成果。</p>
+    <div class="meta">
+        <span><i class="bi bi-folder2-open"></i> 12 个实训目录</span>
+        <span><i class="bi bi-file-earmark-code"></i> 20+ 个页面</span>
+        <span><i class="bi bi-github"></i> GitHub Pages 部署</span>
+        <span><i class="bi bi-phone"></i> 多端响应式</span>
+    </div>
+</header>
+
+<!-- ============ 作品集 ============ -->
+<section id="projects" class="section">
+    <div class="section-head">
+        <div class="eyebrow">PROJECTS</div>
+        <h2>实训作品</h2>
+        <p>选择实训项目，点击进入对应作品页面</p>
+    </div>
+
+    <div class="grid">
+
+        <!-- 实训1：网页设计实训报告 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#475569,#94a3b8);">
+                <span class="num">实训 01</span>
+                <span class="tag">报告</span>
+                <i class="bi bi-file-earmark-word"></i>
+            </div>
+            <div class="card-body">
+                <h3>网页设计实训报告</h3>
+                <p class="desc">实训 1 以 Word 报告形式提交，记录课程实训内容、操作过程与学习成果，可下载查看完整文档。</p>
+                <div class="techs"><span>DOCX</span><span>实训报告</span><span>学习记录</span></div>
+                <div class="card-actions">
+                    <a href="training1_report/李淏-2511001400535-网页设计实训1.docx" class="btn-go" download>下载报告<i class="bi bi-download"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训2：多媒体页面 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#06b6d4,#3b82f6);">
+                <span class="num">实训 02</span>
+                <span class="tag">基础</span>
+                <i class="bi bi-play-btn"></i>
+            </div>
+            <div class="card-body">
+                <h3>多媒体页面</h3>
+                <p class="desc">使用 HTML5 &lt;audio&gt; / &lt;video&gt; 标签嵌入音视频，掌握多媒体元素在网页中的播放控制。</p>
+                <div class="techs"><span>HTML5</span><span>&lt;audio&gt;</span><span>&lt;video&gt;</span></div>
+                <div class="card-actions">
+                    <a href="training2_multimedia/multimedia.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训3：HTML 表单登录 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#f59e0b,#f97316);">
+                <span class="num">实训 03</span>
+                <span class="tag">基础</span>
+                <i class="bi bi-input-cursor-text"></i>
+            </div>
+            <div class="card-body">
+                <h3>HTML 表单登录</h3>
+                <p class="desc">使用 &lt;form&gt; / &lt;input&gt; 制作登录注册表单，JavaScript 校验用户输入。</p>
+                <div class="techs"><span>HTML5</span><span>CSS3</span><span>JS 校验</span></div>
+                <div class="card-actions">
+                    <a href="training3_form_login/form.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训4：新闻列表 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#ef4444,#f43f5e);">
+                <span class="num">实训 04</span>
+                <span class="tag">布局</span>
+                <i class="bi bi-newspaper"></i>
+            </div>
+            <div class="card-body">
+                <h3>新闻列表</h3>
+                <p class="desc">使用 div + CSS 排版新闻列表，掌握盒模型、浮动、字体图标在列表型页面中的应用。</p>
+                <div class="techs"><span>盒模型</span><span>字体图标</span><span>列表布局</span></div>
+                <div class="card-actions">
+                    <a href="training4_news_list/news.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训5：个人简历基础 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#10b981,#059669);">
+                <span class="num">实训 05</span>
+                <span class="tag">布局</span>
+                <i class="bi bi-file-person"></i>
+            </div>
+            <div class="card-body">
+                <h3>个人简历（基础版）</h3>
+                <p class="desc">纯 CSS 排版的静态个人简历页面，包含基本信息、教育背景、获奖经历等区块。</p>
+                <div class="techs"><span>HTML5</span><span>CSS3</span><span>静态布局</span></div>
+                <div class="card-actions">
+                    <a href="training5_resume_base/resume.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训6：个人简历增强 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#8b5cf6,#6366f1);">
+                <span class="num">实训 06</span>
+                <span class="tag">进阶</span>
+                <i class="bi bi-file-earmark-person"></i>
+            </div>
+            <div class="card-body">
+                <h3>个人简历（增强版）</h3>
+                <p class="desc">在基础版上增加 JavaScript 动态交互：打字机效果、技能进度条动画、滚动渐显。</p>
+                <div class="techs"><span>JS 动画</span><span>DOM</span><span>事件</span></div>
+                <div class="card-actions">
+                    <a href="training6_resume_new/resume_new.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训7：轮播图定时器 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#ec4899,#f43f5e);">
+                <span class="num">实训 07</span>
+                <span class="tag">组件</span>
+                <i class="bi bi-images"></i>
+            </div>
+            <div class="card-body">
+                <h3>轮播图定时器</h3>
+                <p class="desc">setInterval 定时器实现图片自动切换；mouseenter / mouseleave 控制暂停与恢复；支持上一张/下一张/圆点指示器。</p>
+                <div class="techs"><span>setInterval</span><span>事件</span><span>动画</span></div>
+                <div class="card-actions">
+                    <a href="training7_slideshow/slideshow.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训8：个人网页 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#0ea5e9,#06b6d4);">
+                <span class="num">实训 08</span>
+                <span class="tag">综合</span>
+                <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="card-body">
+                <h3>个人网页</h3>
+                <p class="desc">Hero 区 + 技能进度条 + 作品集 + 联系表单的"个人名片"型网站，自适应导航汉堡菜单。</p>
+                <div class="techs"><span>导航</span><span>表单</span><span>响应式</span></div>
+                <div class="card-actions">
+                    <a href="training8_personal_web/personal.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训9：响应式网页 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#6366f1,#8b5cf6);">
+                <span class="num">实训 09</span>
+                <span class="tag">响应式</span>
+                <i class="bi bi-phone-landscape"></i>
+            </div>
+            <div class="card-body">
+                <h3>响应式个人主页</h3>
+                <p class="desc">Bootstrap 5 栅格 + 媒体查询；登录页 + 个人介绍页；多断点适配桌面/平板/手机。</p>
+                <div class="techs"><span>Bootstrap 5</span><span>栅格</span><span>@media</span></div>
+                <div class="card-actions">
+                    <a href="training9_layout/profile.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训10：网页上传测试 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#14b8a6,#0ea5e9);">
+                <span class="num">实训 10</span>
+                <span class="tag">部署</span>
+                <i class="bi bi-cloud-arrow-up"></i>
+            </div>
+            <div class="card-body">
+                <h3>HTML 网页上传与测试</h3>
+                <p class="desc">社区平台示例页 + 一键部署脚本 + 多浏览器测试矩阵；GitHub Pages 静态托管完整流程。</p>
+                <div class="techs"><span>GitHub Pages</span><span>deploy.sh</span><span>多浏览器测试</span></div>
+                <div class="card-actions">
+                    <a href="training10_web_upload_test/community.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训11：个人网站 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#f43f5e,#fb923c);">
+                <span class="num">实训 11</span>
+                <span class="tag">综合</span>
+                <i class="bi bi-stars"></i>
+            </div>
+            <div class="card-body">
+                <h3>个人网站 · 综合项目</h3>
+                <p class="desc">登录注册 / 个人介绍 / 技能与作品 / 相册与联系；整合响应式布局、项目详情、轮播图和本地数据持久化。</p>
+                <div class="techs"><span>Bootstrap 5</span><span>JavaScript</span><span>响应式个人网站</span></div>
+                <div class="card-actions">
+                    <a href="training11_personal/login.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                    
+                </div>
+            </div>
+        </article>
+
+        <!-- 实训12：利用AI生成个人网站 -->
+        <article class="card-item">
+            <div class="card-cover" style="background: linear-gradient(135deg,#8b5cf6,#0d9488);">
+                <span class="num">实训 12</span>
+                <span class="tag">AI 生成</span>
+                <i class="bi bi-robot"></i>
+            </div>
+            <div class="card-body">
+                <h3>AI 生成个人网站</h3>
+                <p class="desc">通过需求分析与提示词生成单页个人作品集；原生 CSS 主题、深浅色切换、项目筛选，并与实训 11 进行对比。</p>
+                <div class="techs"><span>AI 辅助</span><span>原生 CSS</span><span>单页作品集</span></div>
+                <div class="card-actions">
+                    <a href="training12_ai_personal/index.html" class="btn-go">进入实训<i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- ============ 底部 ============ -->
+<footer>
+    <p>📚 《网页设计》形考任务 · 个人网站实训作品集</p>
+    <p>HTML5 + CSS3 + JavaScript + Bootstrap 5 · 部署于 GitHub Pages</p>
+    <p>首次使用请查看 <a href="guide.html">使用说明</a>，包含登录账号、表单要求与互动操作提示</p>
+    <p class="copyright">© 2026 Web Design Training · All projects are for educational use only</p>
+</footer>
+
+</body>
+</html>

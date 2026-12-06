@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片轮播 - 李淏的个人网站</title>
+    <!-- 链接外部 CSS 文件 -->
+    <link rel="stylesheet" href="slideshow.css">
+</head>
+<body>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 12px;">
+        <a href="profile.html" class="back-home" style="display:block;width:max-content;margin:0;padding:6px 12px;border-radius:8px;background:#fff;color:#4f46e5;border:1px solid rgba(108,92,231,.25);box-shadow:0 2px 8px rgba(0,0,0,.12);text-decoration:none;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;">&larr; 返回个人主页</a>
+        <a href="../index.html" class="back-home" style="display:block;width:max-content;margin:0;padding:6px 12px;border-radius:8px;background:#fff;color:#4f46e5;border:1px solid rgba(108,92,231,.25);box-shadow:0 2px 8px rgba(0,0,0,.12);text-decoration:none;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;">返回实训总览</a>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">图片轮播展示</h1>
+
+        <!-- 轮播图容器 -->
+        <div id="slideshow" class="slideshow">
+            <div class="slideshow-text" id="slideshow-text">加载中...</div>
+        </div>
+
+        <!-- 切换按钮 -->
+        <div class="slideshow-controls">
+            <button id="btn-prev">上一张</button>
+            <button id="btn-next">下一张</button>
+        </div>
+
+        <!-- 指示器 -->
+        <div class="slideshow-indicators" id="slideshow-indicators"></div>
+
+        <!-- 说明文字 -->
+        <p class="hint">提示：鼠标悬停在轮播图上可暂停播放，鼠标移开后继续播放。</p>
+    </div>
+
+    <!-- 引入外部 JavaScript 文件 -->
+    <script src="slideshow.js"></script>
+</body>
+</html>

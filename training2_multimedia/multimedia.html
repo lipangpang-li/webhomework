@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多媒体实训 - 产品展示页面</title>
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-deep: #764ba2;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --text-primary: #333;
+            --text-secondary: #555;
+            --text-muted: #666;
+            --text-faint: #888;
+            --border-light: #eee;
+            --border: #e4e8f0;
+            --bg: #fff;
+            --bg-muted: #f8f9ff;
+            --bg-dark-muted: #f5f7fa;
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 960px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        header h1 { font-size: 32px; margin-bottom: 10px; }
+        header p { font-size: 16px; opacity: 0.9; }
+
+        .section {
+            background: var(--bg);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 26px;
+            background: linear-gradient(180deg, var(--primary), var(--primary-deep));
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .image-grid .image-card { margin-right: 20px; margin-bottom: 20px; }
+        .image-grid .image-card:nth-child(3n),
+        .image-grid .image-card:last-child { margin-right: 0; }
+
+        .image-card {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid var(--border-light);
+        }
+
+        .image-caption {
+            padding: 12px 16px;
+            background: var(--bg-muted);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .media-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .media-wrapper video,
+        .media-wrapper .audio-container { margin-bottom: 16px; }
+        .media-wrapper video:last-child,
+        .media-wrapper .audio-container:last-child { margin-bottom: 0; }
+
+        video, audio {
+            width: 100%;
+            border-radius: var(--radius-sm);
+        }
+
+        video {
+            background: #000;
+            max-height: 480px;
+        }
+
+        .audio-container {
+            background: linear-gradient(135deg, var(--bg-dark-muted) 0%, var(--border) 100%);
+            padding: 20px;
+            border-radius: var(--radius-md);
+        }
+
+        .audio-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        audio { height: 40px; }
+
+        audio:focus-visible,
+        video:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .feature-list .feature-item { margin-right: 16px; margin-bottom: 16px; }
+        .feature-list .feature-item:nth-child(4n),
+        .feature-list .feature-item:last-child { margin-right: 0; }
+
+        .feature-item {
+            background: linear-gradient(135deg, var(--bg-muted) 0%, #eef0ff 100%);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .feature-icon { font-size: 32px; margin-bottom: 10px; }
+
+        .feature-name {
+            font-size: 15px;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            color: var(--text-faint);
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 20px 12px; }
+            .section { padding: 24px 18px; }
+            header h1 { font-size: 26px; }
+            .section-title { font-size: 19px; }
+            .image-grid .image-card,
+            .feature-list .feature-item {
+                margin-right: 0;
+            }
+            .image-card img { height: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>产品展示页面</h1>
+            <p>HTML 多媒体实训演示 - 图片 / 音频 / 视频嵌入</p>
+        </header>
+
+        <div class="section">
+            <div class="section-title">1. 产品图片展示</div>
+            <p class="section-desc">使用 img 标签嵌入产品相关图片，展示不同场景下的功能界面。</p>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
+                         alt="功能界面一" width="600" height="400">
+                    <div class="image-caption">📋 功能界面 - 数据录入与查询</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop"
+                         alt="功能界面二" width="600" height="400">
+                    <div class="image-caption">📊 数据面板 - 记录列表与状态追踪</div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop"
+                         alt="功能界面三" width="600" height="400">
+                    <div class="image-caption">🔍 详情页 - 多维度数据分析</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">2. 产品介绍视频</div>
+            <p class="section-desc">使用 video 标签嵌入产品演示视频，展示完整的操作流程。</p>
+            <div class="media-wrapper">
+                <video width="100%" height="480" controls autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=480&fit=crop" preload="metadata">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    您的浏览器不支持 video 标签播放。
+                </video>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">3. 操作引导音频</div>
+            <p class="section-desc">使用 audio 标签嵌入操作引导音频，帮助用户快速上手。</p>
+            <div class="media-wrapper">
+                <div class="audio-container">
+                    <div class="audio-title">🎵 操作引导语音 - 如何使用产品功能</div>
+                    <audio controls preload="metadata">
+                        <source src="https://www.kozco.com/tech/LRMonoPhase4.wav" type="audio/wav">
+                        您的浏览器不支持 audio 标签播放。
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">4. 产品核心功能</div>
+            <p class="section-desc">通过 div 容器构建响应式功能卡片布局，展示产品的核心能力。</p>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-name">快速录入</div>
+                    <div class="feature-desc">输入关键字即可完成操作</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <div class="feature-name">智能校验</div>
+                    <div class="feature-desc">权限/数据/重复自动检查</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📡</div>
+                    <div class="feature-name">自动同步</div>
+                    <div class="feature-desc">数据实时推送到目标端</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-name">效果追踪</div>
+                    <div class="feature-desc">操作后可查验状态变化</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            HTML 多媒体实训 · 产品展示页面 · 2026
+        </footer>
+    </div>
+</body>
+</html>

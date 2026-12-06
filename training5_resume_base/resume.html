@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历</title>
+    <!-- 链接外部CSS文件 -->
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- 头部区域 -->
+        <header class="resume-header">
+            <h1 class="name">个人简历</h1>
+        </header>
+        <!-- 基本信息 -->
+        <section class="resume-section">
+            <h2 class="section-title">基本信息</h2>
+            <div class="section-content">
+                <p>姓名：李淏</p>
+                <p>性别：男</p>
+                <p>电话：186-0000-0000</p>
+                <p>邮箱：lihao@example.com</p>
+            </div>
+        </section>
+        <!-- 求职意向 -->
+        <section class="resume-section">
+            <h2 class="section-title">求职意向</h2>
+            <div class="section-content">
+                <p>目标职位：前端开发工程师</p>
+                <p>期望薪资：面议</p>
+                <p>到岗时间：随时</p>
+            </div>
+        </section>
+
+        <!-- 教育背景 -->
+        <section class="resume-section">
+            <h2 class="section-title">教育背景</h2>
+            <div class="section-content">
+                <div class="edu-item">
+                    <h3 class="edu-school">郑州大学</h3>
+                    <span class="edu-time">2019.09 - 2023.06</span>
+                    <p class="edu-major">计算机科学与技术专业（本科）</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 专业技能 -->
+        <section class="resume-section">
+            <h2 class="section-title">专业技能</h2>
+            <div class="section-content">
+                <ul class="skills-list">
+                    <li>熟练掌握 HTML5、CSS3，能够独立完成网页布局与美化</li>
+                    <li>掌握 JavaScript 基础，熟悉 DOM 操作和 AJAX 异步请求</li>
+                    <li>熟悉 Vue.js 框架，能够进行组件化开发</li>
+                    <li>了解 Node.js 基础，能够编写简单的后端接口</li>
+                    <li>熟练使用 VSCode、Git 等开发工具</li>
+                    <li>具备良好的英文文档阅读能力</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 工作经历（紧凑时间线样式） -->
+        <section class="resume-section">
+            <h2 class="section-title">工作经历</h2>
+            <div class="section-content">
+                <div class="timeline">
+                    <!-- 工作经历条目1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 class="timeline-company">百度科技有限公司</h3>
+                                <span class="timeline-period">2023.07 - 至今</span>
+                            </div>
+                            <p class="timeline-role">前端开发工程师</p>
+                            <ul class="timeline-desc">
+                                <li>负责公司官网及后台管理系统的前端开发与维护，使用 Vue.js + Element UI 框架</li>
+                                <li>优化页面加载性能，首屏渲染时间从 3.2s 降低至 1.5s，用户体验显著提升</li>
+                                <li>与 UI/UX 设计师紧密协作，将设计稿高保真还原为响应式网页</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- 工作经历条目2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 class="timeline-company">小红书科技有限公司</h3>
+                                <span class="timeline-period">2022.06 - 2022.09</span>
+                            </div>
+                            <p class="timeline-role">前端开发实习生</p>
+                            <ul class="timeline-desc">
+                                <li>参与公司电商平台的前端页面开发，使用 HTML5 + CSS3 + JavaScript 技术栈</li>
+                                <li>独立完成商品详情页、购物车、订单确认等 5 个核心页面的开发与联调</li>
+                                <li>编写单元测试和 E2E 测试用例，代码覆盖率提升至 85% 以上</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目经历 -->
+        <section class="resume-section">
+            <h2 class="section-title">项目经历</h2>
+            <div class="section-content">
+                <div class="project-item">
+                    <h3 class="project-name">个人博客系统</h3>
+                    <span class="project-time">2022.09 - 2023.01</span>
+                    <p class="project-desc">使用 Vue.js + Node.js 开发的全栈博客系统，支持文章发布、评论、标签分类等功能。前端采用 Vue Router 实现页面路由，后端使用 Express 框架搭建 RESTful API，数据库采用 MongoDB。</p>
+                </div>
+                <div class="project-item">
+                    <h3 class="project-name">响应式企业官网</h3>
+                    <span class="project-time">2022.03 - 2022.06</span>
+                    <p class="project-desc">使用 HTML5 + CSS3 + JavaScript 开发的响应式企业展示网站，实现了导航栏滚动效果、轮播图、表单验证等功能，适配 PC 端和移动端不同屏幕尺寸。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 自我评价 -->
+        <section class="resume-section">
+            <h2 class="section-title">自我评价</h2>
+            <div class="section-content">
+                <p>热爱前端开发技术，对 Web 设计有浓厚的兴趣和学习热情。具备良好的团队协作能力和沟通能力，在校期间多次参与小组项目并担任组长角色。做事认真负责，能够承受一定的工作压力，乐于接受新挑战。</p>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

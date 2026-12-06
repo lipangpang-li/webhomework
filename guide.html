@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用说明 · Web 实训作品集</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #1f2937;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.75;
+        }
+        a { color: inherit; text-decoration: none; }
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #e8eaf0;
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(16px);
+        }
+        .nav-inner, main, .footer-inner { width: min(960px, calc(100% - 36px)); margin: 0 auto; }
+        .nav-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+        .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg,#6366f1,#ec4899); color: #fff; }
+        .nav-link { color: #4f46e5; font-size: 14px; font-weight: 600; }
+        .back-home { display: block; width: max-content; margin: 22px auto 0; padding: 6px 12px; border: 1px solid rgba(108,92,231,.25); border-radius: 8px; background: #fff; color: #4f46e5; box-shadow: 0 2px 8px rgba(0,0,0,.08); font-size: 13px; font-weight: 600; }
+        .hero { padding: 44px 0 28px; text-align: center; }
+        .hero .label { color: #6366f1; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; }
+        .hero h1 { margin: 8px 0 10px; font-size: clamp(30px,5vw,42px); }
+        .hero p { margin: 0; color: #6b7280; }
+        .guide-section { margin-bottom: 20px; padding: 26px 28px; border: 1px solid #e8eaf0; border-radius: 16px; background: #fff; box-shadow: 0 6px 20px rgba(31,41,55,.04); }
+        .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .section-number { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 9px; background: #eef2ff; color: #4f46e5; font-size: 13px; font-weight: 800; }
+        .section-title h2 { margin: 0; font-size: 21px; }
+        ul { margin: 0; padding-left: 22px; }
+        li { margin: 7px 0; color: #4b5563; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 13px 14px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+        th { background: #f8f8fc; color: #374151; white-space: nowrap; }
+        td { color: #4b5563; }
+        tr:last-child td { border-bottom: 0; }
+        td:first-child { color: #1f2937; font-weight: 650; white-space: nowrap; }
+        code { padding: 2px 6px; border-radius: 5px; background: #eef2ff; color: #4338ca; font-family: Consolas, monospace; }
+        .notice { margin-top: 16px; padding: 12px 14px; border-left: 3px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; color: #92400e; font-size: 14px; }
+        footer { margin-top: 34px; padding: 26px 0; border-top: 1px solid #e5e7eb; color: #6b7280; text-align: center; font-size: 13px; }
+        footer a { color: #4f46e5; }
+        @media (max-width: 600px) {
+            .guide-section { padding: 22px 20px; }
+            .brand-text { font-size: 14px; }
+            th, td { padding: 11px 10px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav" aria-label="页面导航">
+        <div class="nav-inner">
+            <a class="brand" href="index.html"><span class="brand-mark">W</span><span class="brand-text">Web 实训作品集</span></a>
+        </div>
+    </nav>
+    <a href="index.html" class="back-home">&larr; 返回实训总览</a>
+
+    <main>
+        <header class="hero">
+            <div class="label">USER GUIDE</div>
+            <h1>使用说明</h1>
+            <p>登录账号、表单要求和常用互动操作，帮助快速体验各个实训作品。</p>
+        </header>
+
+        <section class="guide-section">
+            <div class="section-title"><span class="section-number">01</span><h2>通用导航操作</h2></div>
+            <ul>
+                <li>点击首页卡片的“进入实训”打开对应作品。</li>
+                <li>点击页面顶部的“← 返回实训总览”返回首页。</li>
+                <li>个人主页中的“关于我、技能、作品、相册、联系”等导航可跳转到对应区域。</li>
+                <li>手机端可通过汉堡菜单展开或收起导航。</li>
+                <li>相册图片可点击放大，按 <code>Esc</code> 或点击非图片区域退出。</li>
+            </ul>
+        </section>
+
+        <section class="guide-section">
+            <div class="section-title"><span class="section-number">02</span><h2>登录账号与表单注意事项</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>页面</th><th>使用说明</th></tr></thead>
+                    <tbody>
+                        <tr><td>实训 3 · HTML 表单登录</td><td>用户名为 3—16 位字母、数字或下划线；密码至少 6 位且包含字母和数字；验证码不区分大小写，点击验证码可刷新。</td></tr>
+                        <tr><td>实训 9 · 响应式个人主页</td><td>属于登录表单演示，输入非空用户名和密码即可进入个人主页。</td></tr>
+                        <tr><td>实训 10 · 社区平台</td><td>使用 <code>alice / 123</code> 登录，也可以注册新账号。</td></tr>
+                        <tr><td>实训 11 · 个人网站</td><td>使用 <code>admin / 123</code> 登录，或先点击“用户注册”创建账号。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="notice">以上登录均为前端功能演示，请勿填写真实常用密码。</div>
+        </section>
+
+        <section class="guide-section">
+            <div class="section-title"><span class="section-number">03</span><h2>特色互动说明</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>实训 7</td><td>轮播图自动播放，点击按钮或圆点切换，鼠标悬停暂停。</td></tr>
+                        <tr><td>实训 10</td><td>可体验发布动态、点赞、评论、关注和私信。</td></tr>
+                        <tr><td>实训 11</td><td>可查看项目详情、放大相册、提交留言和使用独立轮播图。</td></tr>
+                        <tr><td>实训 12</td><td>可切换深浅色主题、筛选作品和查看项目详情。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="guide-section">
+            <div class="section-title"><span class="section-number">04</span><h2>数据与网络注意事项</h2></div>
+            <ul>
+                <li>注册、登录状态、主题和留言等数据主要保存在当前浏览器的 <code>localStorage</code> 中。</li>
+                <li>更换浏览器、设备或清除网站数据后，演示数据可能消失。</li>
+                <li>部分头像、相册和 Bootstrap 资源来自网络，使用时需要保持联网。</li>
+                <li>留言仅保存在本地，不会真正发送到服务器。</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">Web 实训作品集 · <a href="index.html">返回实训总览</a></div>
+    </footer>
+</body>
+</html>

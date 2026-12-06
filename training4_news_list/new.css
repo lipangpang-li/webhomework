@@ -1,0 +1,80 @@
+/* 全局样式重置 */
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background-color: #f4f4f4; /* 浅灰色背景 */
+    margin: 0;
+    padding: 20px;
+}
+
+/* 容器样式 */
+.container {
+    max-width: 800px;
+    margin: 0 auto; /* 居中显示 */
+    background-color: #fff;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* 添加阴影增加立体感 */
+    border-radius: 8px;
+}
+
+/* 页面大标题 */
+.page-title {
+    text-align: center;
+    color: #333;
+    border-bottom: 2px solid #007BFF; /* 蓝色下划线 */
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+/* 列表样式去除默认圆点 */
+.news-list {
+    list-style: none;
+    padding: 0;
+}
+
+/* 单条新闻样式（边框与间距） */
+.news-item {
+    border: 1px solid #e0e0e0; /* 浅灰色边框 */
+    border-left: 5px solid #007BFF; /* 左侧强调色条 */
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #fff;
+    transition: all 0.3s ease; /* 添加过渡动画 */
+}
+
+/* 鼠标悬停效果 */
+.news-item:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-2px); /* 微微上浮 */
+}
+
+/* 新闻标题样式 */
+.news-title {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.news-title a {
+    text-decoration: none;
+    color: #333;
+}
+
+.news-title a:hover {
+    color: #007BFF;
+}
+
+/* 摘要文本样式 */
+.news-summary {
+    color: #666;
+    line-height: 1.6;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* 日期样式 */
+.news-date {
+    display: block;
+    text-align: right;
+    color: #999;
+    font-size: 12px;
+    font-style: italic;
+}

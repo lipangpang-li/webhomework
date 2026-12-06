@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="李淏的 AI 生成个人网站，展示个人介绍、技能、课程作品、相册和联系方式。">
+    <title>李淏 · AI 生成个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav container" aria-label="主导航">
+            <a class="brand" href="#home" aria-label="返回首页">
+                <span class="brand-mark">LH</span>
+                <span>李淏的个人网站</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-panel" id="nav-panel">
+                <a href="#about">关于我</a>
+                <a href="#skills">技能</a>
+                <a href="#projects">作品</a>
+                <a href="#gallery">相册</a>
+                <a href="#contact">联系</a>
+                <button class="theme-toggle" id="theme-toggle" type="button">深色模式</button>
+                <a class="overview-link" href="../index.html">实训总览</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">AI-GENERATED PORTFOLIO</p>
+                <h1>你好，我是李淏。<br><span>用代码记录学习，用设计表达想法。</span></h1>
+                <p class="hero-description">
+                    一名学习前端开发的学生，关注响应式网页、交互体验与 AI 辅助开发。
+                    这个网站由 AI 根据需求提示生成，并经过人工检查和功能验证。
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#projects">查看我的作品</a>
+                    <a class="button button-secondary" href="#contact">联系我</a>
+                </div>
+                <dl class="hero-stats">
+                    <div><dt>12</dt><dd>课程实训项目</dd></div>
+                    <div><dt>4</dt><dd>核心技能方向</dd></div>
+                    <div><dt>3</dt><dd>精选作品展示</dd></div>
+                </dl>
+            </div>
+            <div class="hero-visual" aria-label="个人头像与标签">
+                <div class="portrait-frame">
+                    <img src="photo.jpg" alt="李淏的个人头像">
+                </div>
+                <span class="floating-tag tag-top">Web Frontend</span>
+                <span class="floating-tag tag-bottom">AI Assisted</span>
+            </div>
+        </section>
+
+        <section class="section container" id="about">
+            <div class="section-heading">
+                <p class="eyebrow">ABOUT ME</p>
+                <h2>关于我</h2>
+                <p>保持好奇心，把每一次练习变成可以展示的作品。</p>
+            </div>
+            <div class="about-grid">
+                <article class="panel about-intro">
+                    <h3>学习与创作方向</h3>
+                    <p>
+                        我专注于 HTML5、CSS3、JavaScript 和 Bootstrap，喜欢将清晰的结构、
+                        舒适的视觉和实用的交互结合起来。通过课程实训，我逐步完成了表单、
+                        新闻列表、简历、轮播图、响应式布局和个人网站等项目。
+                    </p>
+                    <p>
+                        本次实训尝试把需求分析、提示词设计、AI 生成、人工修正和测试记录串联起来，
+                        探索更高效的前端学习方式。
+                    </p>
+                </article>
+                <aside class="panel profile-facts">
+                    <h3>个人资料</h3>
+                    <ul>
+                        <li><span>姓名</span><strong>李淏</strong></li>
+                        <li><span>所在地</span><strong>中国 · 北京</strong></li>
+                        <li><span>职业方向</span><strong>Web 前端开发</strong></li>
+                        <li><span>兴趣爱好</span><strong>编码 / 阅读 / 摄影 / 旅行</strong></li>
+                        <li><span>邮箱</span><strong>lihao@example.com</strong></li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section section-muted" id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">MY SKILLS</p>
+                    <h2>我的技能</h2>
+                    <p>技能进度条在进入视口时播放动画。</p>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-card" data-level="90">
+                        <span class="skill-number">01</span><h3>HTML5</h3>
+                        <p>语义化结构、表单、音视频与可访问性基础。</p>
+                        <div class="skill-meta"><span>熟练度</span><strong>90%</strong></div>
+                        <div class="progress"><span></span></div>
+                    </article>
+                    <article class="skill-card" data-level="85">
+                        <span class="skill-number">02</span><h3>CSS3</h3>
+                        <p>Flex、Grid、动画、主题变量和响应式设计。</p>
+                        <div class="skill-meta"><span>熟练度</span><strong>85%</strong></div>
+                        <div class="progress"><span></span></div>
+                    </article>
+                    <article class="skill-card" data-level="80">
+                        <span class="skill-number">03</span><h3>JavaScript</h3>
+                        <p>DOM 操作、事件处理、定时器和本地数据存储。</p>
+                        <div class="skill-meta"><span>熟练度</span><strong>80%</strong></div>
+                        <div class="progress"><span></span></div>
+                    </article>
+                    <article class="skill-card" data-level="85">
+                        <span class="skill-number">04</span><h3>Bootstrap</h3>
+                        <p>栅格系统、常用组件和多断点页面布局。</p>
+                        <div class="skill-meta"><span>熟练度</span><strong>85%</strong></div>
+                        <div class="progress"><span></span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="projects">
+            <div class="section-heading heading-with-actions">
+                <div><p class="eyebrow">SELECTED WORKS</p><h2>精选作品</h2></div>
+                <div class="project-filters" aria-label="作品分类筛选">
+                    <button type="button" class="active" data-filter="all" aria-pressed="true">全部</button>
+                    <button type="button" data-filter="web" aria-pressed="false">网站</button>
+                    <button type="button" data-filter="interaction" aria-pressed="false">交互</button>
+                    <button type="button" data-filter="ui" aria-pressed="false">UI</button>
+                </div>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card" data-category="web">
+                    <img src="https://picsum.photos/id/0/800/480" alt="响应式个人主页项目预览">
+                    <div class="project-body">
+                        <span class="project-type">网站 / Bootstrap</span>
+                        <h3>响应式个人主页</h3>
+                        <p>整合个人介绍、技能、相册和联系模块的多页面网站。</p>
+                        <button type="button" class="text-button project-open"
+                                data-title="响应式个人主页"
+                                data-description="以实训 11 的个人网站为基础，使用 Bootstrap 栅格与组件完成响应式布局，包含注册登录、项目详情、相册灯箱和本地留言。"
+                                data-tech="HTML5 / Bootstrap 5 / JavaScript"
+                                data-link="../training11_personal/profile.html">查看项目详情</button>
+                    </div>
+                </article>
+                <article class="project-card" data-category="interaction">
+                    <img src="https://picsum.photos/id/2/800/480" alt="图片轮播定时器项目预览">
+                    <div class="project-body">
+                        <span class="project-type">交互 / JavaScript</span>
+                        <h3>图片轮播定时器</h3>
+                        <p>自动播放、手动切换、指示器和悬停暂停的完整轮播。</p>
+                        <button type="button" class="text-button project-open"
+                                data-title="图片轮播定时器"
+                                data-description="使用 setInterval 和 DOM 事件实现每秒自动切换，支持上一张、下一张和圆点指示器，鼠标悬停暂停并在移开后恢复。"
+                                data-tech="JavaScript / DOM / CSS 动画"
+                                data-link="../training11_personal/slideshow.html">查看项目详情</button>
+                    </div>
+                </article>
+                <article class="project-card" data-category="ui">
+                    <img src="https://picsum.photos/id/20/800/480" alt="个人网页 UI 设计项目预览">
+                    <div class="project-body">
+                        <span class="project-type">UI / 响应式</span>
+                        <h3>个人网页 UI 设计</h3>
+                        <p>使用 Hero、技能进度条和作品卡片构建个人名片。</p>
+                        <button type="button" class="text-button project-open"
+                                data-title="个人网页 UI 设计"
+                                data-description="围绕个人形象展示完成信息架构和视觉设计，使用 Flexbox、Grid 和响应式导航组织内容，并包含作品与联系表单。"
+                                data-tech="HTML5 / CSS3 / Flexbox / Grid"
+                                data-link="../training8_personal_web/personal.html">查看项目详情</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-muted" id="gallery">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">MY GALLERY</p><h2>生活与兴趣</h2><p>点击照片查看大图，按 Esc 关闭。</p>
+                </div>
+                <div class="gallery-grid">
+                    <button class="gallery-item" type="button" data-full="https://picsum.photos/id/1011/1200/800"><img src="https://picsum.photos/id/1011/500/400" alt="湖泊与远山"></button>
+                    <button class="gallery-item" type="button" data-full="https://picsum.photos/id/1005/1200/800"><img src="https://picsum.photos/id/1005/500/400" alt="旅途中的人物"></button>
+                    <button class="gallery-item" type="button" data-full="https://picsum.photos/id/1025/1200/800"><img src="https://picsum.photos/id/1025/500/400" alt="可爱的宠物"></button>
+                    <button class="gallery-item" type="button" data-full="https://picsum.photos/id/1043/1200/800"><img src="https://picsum.photos/id/1043/500/400" alt="夜色中的灯光"></button>
+                    <button class="gallery-item" type="button" data-full="https://picsum.photos/id/1074/1200/800"><img src="https://picsum.photos/id/1074/500/400" alt="自然中的动物"></button>
+                    <button class="gallery-item" type="button" data-full="https://picsum.photos/id/1080/1200/800"><img src="https://picsum.photos/id/1080/500/400" alt="新鲜草莓"></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="contact">
+            <div class="contact-layout">
+                <div class="contact-copy">
+                    <p class="eyebrow">CONTACT ME</p><h2>联系我</h2>
+                    <p>如果你对我的课程作品或前端学习经历感兴趣，欢迎留下信息。</p>
+                    <div class="contact-note">
+                        <strong>静态网站说明</strong>
+                        <p>留言仅保存在当前浏览器，用于演示表单校验和数据持久化，不会发送到服务器。</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" placeholder="请输入姓名" required>
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" placeholder="请输入邮箱" required>
+                    <label for="message">留言</label>
+                    <textarea id="message" name="message" rows="5" placeholder="请输入留言内容" required></textarea>
+                    <button class="button button-primary" type="submit">保存留言</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container"><span>© 2026 李淏 · 实训12 利用 AI 生成个人网站</span><a href="../index.html">返回实训总览</a></div>
+    </footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部">↑</button>
+
+    <dialog class="modal" id="project-dialog">
+        <button class="modal-close" type="button" data-close="project-dialog" aria-label="关闭">×</button>
+        <p class="eyebrow">PROJECT DETAIL</p>
+        <h2 id="project-title"></h2>
+        <p id="project-description"></p>
+        <p class="project-tech"><strong>主要技术：</strong><span id="project-tech"></span></p>
+        <div class="modal-actions">
+            <button class="button button-secondary" type="button" data-close="project-dialog">关闭</button>
+            <a class="button button-primary" id="project-link" href="../training11_personal/profile.html">访问项目</a>
+        </div>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox">
+        <button class="modal-close" type="button" data-close="lightbox" aria-label="关闭">×</button>
+        <img id="lightbox-image" src="" alt="相册大图">
+    </dialog>
+</body>
+</html>

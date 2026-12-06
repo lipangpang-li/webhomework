@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区平台 · Community</title>
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="community.css">
+</head>
+<body>
+    <a href="../index.html" class="back-home" style="display:block;width:max-content;margin:16px auto;padding:6px 12px;border-radius:8px;background:#fff;color:#4f46e5;border:1px solid rgba(108,92,231,.25);box-shadow:0 2px 8px rgba(0,0,0,.12);text-decoration:none;font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;">&larr; 返回实训总览</a>
+
+<!-- ============ 顶部导航栏 ============ -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="bi bi-chat-square-heart-fill"></i> 社区平台
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link active" data-tab="feed" href="#"><i class="bi bi-house-door"></i> 首页</a></li>
+                <li class="nav-item"><a class="nav-link" data-tab="explore" href="#"><i class="bi bi-compass"></i> 发现</a></li>
+                <li class="nav-item"><a class="nav-link" data-tab="friends" href="#"><i class="bi bi-people"></i> 好友</a></li>
+                <li class="nav-item"><a class="nav-link" data-tab="messages" href="#"><i class="bi bi-chat-dots"></i> 消息</a></li>
+            </ul>
+            <form class="d-flex me-3" role="search">
+                <input id="searchInput" class="form-control" type="search" placeholder="搜索用户、话题、消息…">
+            </form>
+            <div id="navUserArea" class="d-flex align-items-center">
+                <!-- 未登录：显示登录/注册按钮 -->
+                <button class="btn btn-outline-light btn-sm me-2" data-bs-toggle="modal" data-bs-target="#loginModal">登录</button>
+                <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#registerModal">注册</button>
+                <!-- 已登录：显示头像下拉，JS 中动态填充 -->
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ 主体内容 ============ -->
+<main class="container my-4">
+    <div class="row g-4">
+
+        <!-- 左侧：用户卡片 / 菜单 -->
+        <aside class="col-lg-3 d-none d-lg-block">
+            <div class="card sidebar-card">
+                <div class="card-body text-center" id="meCard">
+                    <img src="https://picsum.photos/id/64/120/120" class="rounded-circle mb-2" width="80" height="80" alt="头像">
+                    <h6 class="mb-0">未登录</h6>
+                    <small class="text-muted">请先登录以使用完整功能</small>
+                </div>
+            </div>
+            <div class="list-group mt-3 sidebar-menu">
+                <a href="#" class="list-group-item list-group-item-action active" data-tab="feed"><i class="bi bi-house-door"></i> 动态</a>
+                <a href="#" class="list-group-item list-group-item-action" data-tab="explore"><i class="bi bi-hash"></i> 话题</a>
+                <a href="#" class="list-group-item list-group-item-action" data-tab="friends"><i class="bi bi-people"></i> 好友</a>
+                <a href="#" class="list-group-item list-group-item-action" data-tab="messages"><i class="bi bi-envelope"></i> 私信</a>
+                <a href="#" class="list-group-item list-group-item-action" data-tab="profile"><i class="bi bi-person"></i> 我的</a>
+            </div>
+        </aside>
+
+        <!-- 中间：动态流 / 话题 / 好友 / 消息 -->
+        <section class="col-lg-6">
+
+            <!-- 发布框（已登录可见） -->
+            <div class="card publish-card mb-3 d-none" id="publishBox">
+                <div class="card-body">
+                    <textarea id="postText" class="form-control border-0" rows="2"
+                              placeholder="有什么新鲜事想分享？使用 #话题# 标记话题"></textarea>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <div>
+                            <input type="text" id="postTags" class="form-control form-control-sm d-inline-block w-auto"
+                                   placeholder="标签（逗号分隔）">
+                        </div>
+                        <button id="postBtn" class="btn btn-primary btn-sm px-4">发布</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签页内容 -->
+            <div id="tab-feed" class="tab-pane-content">
+                <h5 class="mb-3"><i class="bi bi-house-door"></i> 最新动态</h5>
+                <div id="feedList"></div>
+            </div>
+
+            <div id="tab-explore" class="tab-pane-content d-none">
+                <h5 class="mb-3"><i class="bi bi-compass"></i> 热门话题</h5>
+                <div id="topicList" class="row g-3"></div>
+            </div>
+
+            <div id="tab-friends" class="tab-pane-content d-none">
+                <h5 class="mb-3"><i class="bi bi-people"></i> 好友列表</h5>
+                <div id="friendList"></div>
+            </div>
+
+            <div id="tab-messages" class="tab-pane-content d-none">
+                <h5 class="mb-3"><i class="bi bi-chat-dots"></i> 私信</h5>
+                <div class="card">
+                    <div class="card-body" id="messageList" style="min-height: 200px;">
+                        <p class="text-muted text-center my-5">暂无消息</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-profile" class="tab-pane-content d-none">
+                <h5 class="mb-3"><i class="bi bi-person"></i> 我的资料</h5>
+                <div class="card">
+                    <div class="card-body" id="profileBox">
+                        <p class="text-muted text-center my-5">请先登录</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右侧：推荐用户 / 关于 -->
+        <aside class="col-lg-3 d-none d-lg-block">
+            <div class="card sidebar-card">
+                <div class="card-body">
+                    <h6 class="mb-3"><i class="bi bi-person-plus"></i> 推荐关注</h6>
+                    <div id="suggestList"></div>
+                </div>
+            </div>
+            <div class="text-center text-muted small mt-3">
+                © 2026 社区平台 · 实训作品
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- ============ 登录 Modal ============ -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-box-arrow-in-right"></i> 用户登录</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="loginUsername">用户名</label>
+                        <input type="text" class="form-control" id="loginUsername" required>
+                        <div class="invalid-feedback">请输入用户名</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="loginPassword">密码</label>
+                        <input type="password" class="form-control" id="loginPassword" required minlength="3">
+                        <div class="invalid-feedback">密码至少 3 位</div>
+                    </div>
+                    <div class="alert alert-danger py-2 d-none" id="loginError"></div>
+                    <button class="btn btn-primary w-100" type="submit">登录</button>
+                </form>
+                <div class="text-center mt-3 small">
+                    还没有账号？<a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">立即注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ 注册 Modal ============ -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-person-plus"></i> 用户注册</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="regUsername">用户名 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="regUsername" required minlength="2" maxlength="16">
+                        <div class="invalid-feedback">2~16 个字符</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="regPassword">密码 <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="regPassword" required minlength="3">
+                        <div class="invalid-feedback">至少 3 位</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="regBio">个人简介</label>
+                        <textarea class="form-control" id="regBio" rows="2" maxlength="80"
+                                  placeholder="一句话介绍你自己（可选）"></textarea>
+                    </div>
+                    <div class="alert alert-danger py-2 d-none" id="regError"></div>
+                    <button class="btn btn-success w-100" type="submit">注册并登录</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ 消息详情 Modal ============ -->
+<div class="modal fade" id="postDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">动态详情</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="postDetailBody"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 浮动提示 -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+    <div id="appToast" class="toast align-items-center text-white border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMsg">操作成功</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="community.js"></script>
+</body>
+</html>

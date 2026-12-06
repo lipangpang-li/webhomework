@@ -1,0 +1,247 @@
+/* --- 全局变量与重置 --- */
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --text-main: #333;
+    --text-light: #666;
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- 布局容器 --- */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 头部区域 --- */
+.header-content {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.header-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.header-content p {
+    font-size: 1.1em;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* --- 通用卡片样式 --- */
+.section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.section:hover {
+    transform: translateY(-2px);
+}
+
+.section-title {
+    color: var(--primary-color);
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    font-weight: 600;
+}
+
+/* --- 信息网格布局 --- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 30px;
+}
+
+.label {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* --- 教育背景 --- */
+.edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.edu-school {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.edu-time {
+    color: var(--text-light);
+    font-size: 0.9em;
+}
+
+/* --- 技能标签 --- */
+.skill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-list li {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--primary-color);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+/* --- 项目经验 --- */
+.project-item {
+    margin-bottom: 15px;
+    padding-left: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.project-item h3 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.project-item p {
+    color: var(--text-light);
+    font-size: 0.95em;
+}
+
+/* --- 视频播放器样式 --- */
+.video-desc {
+    margin-bottom: 15px;
+    color: var(--text-light);
+    font-size: 0.9em;
+}
+
+.video-player-container {
+    width: 100%;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.video-player-container video {
+    width: 100%;
+    display: block;
+    max-height: 500px;
+}
+
+.controls {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.controls button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.controls button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.progress-container {
+    flex: 1;
+    height: 6px;
+    background: #444;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary-color);
+    border-radius: 3px;
+    width: 0%;
+    position: relative;
+}
+
+/* 进度条拖拽点 */
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -3px;
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.progress-container:hover .progress-bar::after {
+    opacity: 1;
+}
+
+.time-display {
+    font-size: 0.85em;
+    color: #ddd;
+    min-width: 85px;
+    text-align: right;
+    font-family: monospace;
+}
+
+/* --- 响应式适配 --- */
+@media (max-width: 600px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 手机端变为单列 */
+    .edu-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .header-content h1 {
+        font-size: 2em;
+    }
+}

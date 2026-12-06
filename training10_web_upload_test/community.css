@@ -1,0 +1,166 @@
+/* ============================================
+   社区平台 · 样式
+   ============================================ */
+body {
+    background: #f4f6fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 导航栏 */
+.navbar {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+}
+.navbar .nav-link { color: rgba(255,255,255,0.85) !important; }
+.navbar .nav-link.active,
+.navbar .nav-link:hover { color: #fff !important; }
+
+/* 侧边卡片 */
+.sidebar-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* 左侧菜单 */
+.sidebar-menu .list-group-item {
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    color: #4b5563;
+    transition: all 0.15s;
+}
+.sidebar-menu .list-group-item:hover {
+    background: #eef2ff;
+    color: #4f46e5;
+    transform: translateX(2px);
+}
+.sidebar-menu .list-group-item.active {
+    background: #4f46e5;
+    color: #fff;
+}
+.sidebar-menu .list-group-item i { width: 20px; }
+
+/* 发布卡片 */
+.publish-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.publish-card textarea {
+    resize: none;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+.publish-card textarea:focus {
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* 动态卡片 */
+.post-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 16px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+.post-avatar {
+    width: 44px; height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #e5e7eb;
+}
+.post-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    margin: 2px 4px 2px 0;
+    background: #eef2ff;
+    color: #4f46e5;
+    border-radius: 12px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+.post-tag:hover { background: #4f46e5; color: #fff; }
+
+/* 互动按钮 */
+.action-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    padding: 4px 12px;
+    border-radius: 8px;
+    transition: all 0.15s;
+    cursor: pointer;
+    font-size: 14px;
+}
+.action-btn:hover { background: #f3f4f6; color: #4f46e5; }
+.action-btn.liked { color: #ef4444; font-weight: 600; }
+.action-btn i { margin-right: 4px; }
+
+/* 评论列表 */
+.comment-list { background: #f9fafb; border-radius: 8px; padding: 10px; }
+.comment-item { padding: 6px 0; border-bottom: 1px dashed #e5e7eb; }
+.comment-item:last-child { border-bottom: none; }
+.comment-author { font-weight: 600; color: #4f46e5; }
+
+/* 话题卡片 */
+.topic-card {
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.topic-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+.topic-card .topic-name { font-size: 18px; font-weight: 700; color: #92400e; }
+.topic-card .topic-count { color: #b45309; font-size: 13px; }
+
+/* 好友卡片 */
+.friend-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.friend-card img {
+    width: 50px; height: 50px; object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #e5e7eb;
+}
+
+/* 私信 */
+.message-item {
+    padding: 10px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.message-item:hover { background: #f9fafb; }
+.message-item .from-name { font-weight: 600; }
+.message-item .preview { color: #6b7280; font-size: 13px; }
+
+/* 推荐用户 */
+.suggest-user {
+    display: flex; align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+.suggest-user:last-child { border-bottom: none; }
+.suggest-user img {
+    width: 36px; height: 36px; object-fit: cover;
+    border-radius: 50%; margin-right: 10px;
+}
+.suggest-user .username { font-weight: 600; font-size: 14px; }
+.suggest-user .bio { color: #6b7280; font-size: 12px; }
+
+/* 响应式 */
+@media (max-width: 991.98px) {
+    main.container { padding-left: 12px; padding-right: 12px; }
+    .sidebar-card, .sidebar-menu { display: none; }
+}
