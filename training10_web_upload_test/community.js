@@ -280,6 +280,10 @@ function updateNavUser() {
 
 // ====== Tab 切换 ======
 function switchTab(name) {
+    const navMain = $('#navMain');
+    if (navMain.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(navMain).hide();
+    }
     $$('.sidebar-menu .list-group-item').forEach(a => {
         a.classList.toggle('active', a.dataset.tab === name);
     });
@@ -289,6 +293,7 @@ function switchTab(name) {
     $$('.tab-pane-content').forEach(d => d.classList.add('d-none'));
     const target = $(`#tab-${name}`);
     if (target) target.classList.remove('d-none');
+    $('#publishBox').classList.toggle('d-none', !currentUser || name !== 'feed');
     if (name === 'friends') renderFriends();
     if (name === 'messages') renderMessages();
     if (name === 'profile') renderProfile();
@@ -362,9 +367,10 @@ function logout() {
 // ====== 行为：发布动态 ======
 $('#postBtn').addEventListener('click', () => {
     if (!currentUser) return showToast('请先登录', 'warning');
-    const text = $('#postText').value.trim();
+    const bodyText = $('#postText').value.trim();
     const tagsRaw = $('#postTags').value.trim();
-    if (!text) return showToast('内容不能为空', 'warning');
+    const text = bodyText || tagsRaw;
+    if (!text) return showToast('请先填写动态正文', 'warning');
     const tags = tagsRaw ? tagsRaw.split(/[,，]/).map(s => s.trim()).filter(Boolean) : [];
     const post = {
         id: Date.now(),
@@ -377,7 +383,7 @@ $('#postBtn').addEventListener('click', () => {
     $('#postText').value = '';
     $('#postTags').value = '';
     showToast('发布成功', 'success');
-    renderFeed();
+    switchTab('feed');
 });
 
 // ====== 行为：点赞 ======

@@ -69,12 +69,14 @@
             <!-- 发布框（已登录可见） -->
             <div class="card publish-card mb-3 d-none" id="publishBox">
                 <div class="card-body">
-                    <textarea id="postText" class="form-control border-0" rows="2"
-                              placeholder="有什么新鲜事想分享？使用 #话题# 标记话题"></textarea>
-                    <div class="d-flex justify-content-between align-items-center mt-2">
-                        <div>
-                            <input type="text" id="postTags" class="form-control form-control-sm d-inline-block w-auto"
-                                   placeholder="标签（逗号分隔）">
+                    <label for="postText" class="form-label fw-semibold">动态正文 <span class="text-danger">*</span></label>
+                    <textarea id="postText" class="form-control" rows="2"
+                              placeholder="请输入要发布的动态内容"></textarea>
+                    <div class="d-flex justify-content-between align-items-end mt-2">
+                        <div class="flex-grow-1 me-2">
+                            <label for="postTags" class="form-label small mb-1">标签（可选，多个标签用逗号分隔）</label>
+                            <input type="text" id="postTags" class="form-control form-control-sm"
+                                   placeholder="例如：美食，旅行">
                         </div>
                         <button id="postBtn" class="btn btn-primary btn-sm px-4">发布</button>
                     </div>
