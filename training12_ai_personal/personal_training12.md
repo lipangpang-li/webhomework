@@ -120,8 +120,8 @@ AI 可以提高页面骨架和样式初稿的生成速度，但仍需要人工�
 | style.css | 主题变量、页面布局、卡片、响应式和弹窗样式 |
 | script.js | 主题、导航、技能动画、筛选、弹窗、留言和回到顶部 |
 | photo.jpg | 个人头像 |
-| screenshots/ai-home.png | 浅色主题实际运行截图 |
-| screenshots/ai-dark.png | 深色主题实际运行截图 |
+| screenshots/ai-home.jpg | 浅色主题实际运行截图 |
+| screenshots/ai-dark.jpg | 深色主题实际运行截图 |
 | personal_training12.md | 实验报告 Markdown 源稿 |
 | personal_training12.docx | 实验报告 Word 版 |
 
@@ -187,11 +187,11 @@ projectDialog.showModal();
 
 **图 1：AI 生成个人网站的浅色主题**
 
-![浅色主题首页](screenshots/ai-home.png)
+![浅色主题首页](screenshots/ai-home.jpg)
 
 **图 2：AI 生成个人网站的深色主题**
 
-![深色主题首页](screenshots/ai-dark.png)
+![深色主题首页](screenshots/ai-dark.jpg)
 
 ---
 
@@ -227,7 +227,83 @@ projectDialog.showModal();
 
 ---
 
-## 六、测试记录
+## 六、Git 提交与 GitHub Pages 部署
+
+### 1. 仓库信息与提交命令
+
+实训 12 与整个课程作品集共用仓库，不能只发布子目录，否则根目录总览和项目间链接会失效。实际环境如下：
+
+| 项目 | 实际内容 |
+| --- | --- |
+| 本地工作目录 | `d:\网页设计作业\web_code\web_code` |
+| 远程仓库 | `https://github.com/lipangpang-li/webhomework.git` |
+| 当前分支 | `main` |
+| 托管平台 | GitHub Pages |
+
+提交和推送命令如下。本次未为报告单独创建新提交，而是通过 `git show / log / ls-remote` 核验现有提交 `e4a2631`：
+
+```bash
+git --version
+git remote -v
+git status
+git add training10_web_upload_test training11_personal training12_ai_personal
+git commit -m "docs: add Git deployment and browser test evidence"
+git push origin main
+```
+
+命令作用分别是检查 Git 环境、确认远程仓库、查看工作区状态、暂存三个实训的报告和截图、生成本地提交、推送到远程 `main` 分支。真实终端中的现有提交记录如下：
+
+**图 3：现有提交的 Commit、CommitDate 和提交说明**
+
+![Git 提交记录](screenshots/git-commands.png)
+
+### 2. Pages 配置与部署结果
+
+在仓库 **Settings → Pages** 中选择 **Deploy from a branch**，发布分支为 `main`，目录为 `/ (root)`。推送后由 `pages-build-deployment` 工作流完成部署。
+
+| 项目 | 实际结果 |
+| --- | --- |
+| 部署状态 | `pages-build-deployment #5` 显示 `completed successfully` |
+| 对应提交 | `e4a2631 Restore training12 overview links` |
+| 完成时间 | 2026-12-06 21:00（UTC+8，工作流耗时 44 秒） |
+| 实训总览 | https://lipangpang-li.github.io/webhomework/ |
+| 实训 12 地址 | https://lipangpang-li.github.io/webhomework/training12_ai_personal/index.html |
+
+**图 4：Settings → Pages 实际配置与网站地址**
+
+![GitHub Pages 配置](screenshots/github-pages-settings.jpg)
+
+**图 5：Actions 部署成功记录**
+
+![GitHub Actions 部署成功](screenshots/github-actions-success.jpg)
+
+### 3. 不同浏览器线上测试记录
+
+测试日期为 2026-12-06，均访问上述真实 GitHub Pages 地址，不使用本地页面代替线上结果。
+
+| 浏览器 | 版本 | 实际操作 | 实际结果 |
+| --- | --- | --- | --- |
+| Chrome | 158.0.8127.90 | 直接打开实训 12 地址，检查标题、首页和导航 | 通过，页面加载完成，显示“你好，我是李淏”、主题按钮和作品入口 |
+| Edge | 158.0.4370.61 | 在独立 Edge 窗口打开相同地址 | 通过，导航、头像、首页文案和按钮正常显示 |
+| Firefox | 146.0.1 | 打开相同地址并点击“深色模式” | 通过，按钮变为“浅色模式”，页面切换为深色主题 |
+
+**图 6：Chrome 中的实训 12 线上页面**
+
+![Chrome 中的实训 12](screenshots/chrome-test.jpg)
+
+**图 7：Edge 中的实训 12 线上页面**
+
+![Edge 中的实训 12](screenshots/edge-test.png)
+
+**图 8：Firefox 中深色模式切换成功**
+
+![Firefox 中的实训 12 深色模式](screenshots/firefox-test.png)
+
+本轮多浏览器测试验证了线上加载、核心内容和 Firefox 主题切换；作品筛选、弹窗、留言、移动视口及线上控制台未在三种浏览器中逐项复测，因此不写成全部通过。
+
+---
+
+## 七、测试记录
 
 测试方式：在 `web_code` 根目录启动本地 HTTP 服务，通过浏览器执行真实点击、输入、刷新和控制台检查。
 
